@@ -30,3 +30,13 @@ const nestedArray = [1, [2, [3, [4, 5]]], 6];
 const result = trampoline(() => flattenArray(nestedArray));
 
 console.log(result);
+
+let deeplyNestedArray = 1;
+
+for (let i = 0; i < 30000; i++) {
+  deeplyNestedArray = [deeplyNestedArray];
+}
+
+const deepResult = trampoline(() => flattenArray(deeplyNestedArray));
+
+console.log("Deeply nested result:", deepResult);
