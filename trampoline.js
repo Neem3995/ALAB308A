@@ -1,17 +1,32 @@
-function flattenArray(array) {
-  let flatArray = [];
+function trampoline(functionToRun) {
+  let result = functionToRun;
 
-  array.forEach((item) => {
-    if (Array.isArray(item)) {
-      flatArray = flatArray.concat(flattenArray(item));
-    } else {
-      flatArray.push(item);
-    }
-  });
+  while (typeof result === "function") {
+    result = result();
+  }
 
-  return flatArray;
+  return result;
+}
+
+function flattenArray(items, flatArray = []) {
+  if (items.length === 0) {
+    return flatArray;
+  }
+
+  const [firstItem, ...remainingItems] = items;
+
+  if (Array.isArray(firstItem)) {
+    return () =>
+      flattenArray([...firstItem, ...remainingItems], flatArray);
+  }
+
+  flatArray.push(firstItem);
+
+  return () => flattenArray(remainingItems, flatArray);
 }
 
 const nestedArray = [1, [2, [3, [4, 5]]], 6];
 
-console.log(flattenArray(nestedArray));
+const result = trampoline(() => flattenArray(nestedArray));
+
+console.log(result);
