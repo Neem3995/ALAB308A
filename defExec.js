@@ -19,16 +19,32 @@ function isPrime(number) {
 function displayPrimes(numberLimit) {
   primeOutput.textContent = "";
   statusMessage.textContent = "Calculating...";
+  startButton.disabled = true;
 
-  for (let number = 2; number <= numberLimit; number++) {
-    if (isPrime(number)) {
-      primeOutput.textContent += number + " ";
+  let currentNumber = 2;
+
+  function checkNextNumber() {
+    if (currentNumber > numberLimit) {
+      statusMessage.textContent = "Calculation complete.";
+
+      setTimeout(() => {
+        alert("Prime number calculation finished!");
+        startButton.disabled = false;
+      }, 0);
+
+      return;
     }
+
+    if (isPrime(currentNumber)) {
+      primeOutput.textContent += currentNumber + " ";
+    }
+
+    currentNumber++;
+
+    setTimeout(checkNextNumber, 0);
   }
 
-  alert("Prime number calculation finished!");
-
-  statusMessage.textContent = "Calculation complete.";
+  checkNextNumber();
 }
 
 startButton.addEventListener("click", () => {
