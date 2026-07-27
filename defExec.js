@@ -16,11 +16,21 @@ function isPrime(number) {
   return true;
 }
 
-console.log(isPrime(2));
-console.log(isPrime(4));
-console.log(isPrime(17));
-console.log(isPrime(21));
+function displayPrimes(numberLimit) {
+  primeOutput.textContent = "";
+  statusMessage.textContent = "Calculating...";
+
+  for (let number = 2; number <= numberLimit; number++) {
+    if (isPrime(number)) {
+      primeOutput.textContent += number + " ";
+    }
+  }
+
+  alert("Prime number calculation finished!");
+
+  statusMessage.textContent = "Calculation complete.";
+}
 
 startButton.addEventListener("click", () => {
-  statusMessage.textContent = "Button connected successfully.";
+  displayPrimes(10000);
 });
